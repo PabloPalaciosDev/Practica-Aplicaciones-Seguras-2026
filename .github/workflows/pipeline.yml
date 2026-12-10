@@ -18,6 +18,13 @@ jobs:
           SONAR_HOST_URL: https://sonarcloud.io
         with:
           args: -Dsonar.qualitygate.wait=true
+      - name: Mostrar por qué falló el gate
+        if: failure() && github.event_name == 'pull_request'
+        env:
+          SONAR_TOKEN: ${{ secrets.SONAR_TOKEN }}
+        run: |
+          curl -s -u "$SONAR_TOKEN:" \
+          "https://sonarcloud.io/api/qualitygates/project_status?projectKey=pablopalaciosdev_mi-proyecto-seguro&pullRequest=${{ github.event.pull_request.number }}"
   secretos:
     runs-on: ubuntu-latest
     steps:
