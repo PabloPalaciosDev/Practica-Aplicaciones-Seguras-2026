@@ -79,4 +79,4 @@ jobs:
         with:
           image: ${{ env.IMAGE }}
           format: spdx-json
-          artifact-name: sbom.spdx.json
+          artifact-name: sbom
