@@ -75,8 +75,13 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
       - run: docker push "$IMAGE"
-      - uses: anchore/sbom-action@f6c3d0fe42c3cf876e3462574e4c9416b5e0f07a # v0.9.0
+      - name: Generar SBOM con Syft
+        run: |
+          curl -sSfL --proto '=https' --tlsv1.2 -o syft.tar.gz https://github.com/anchore/syft/releases/download/v0.42.2/syft_0.42.2_linux_amd64.tar.gz
+          echo "ecdedfe134d11a33ffde91875e1877c326f8b375619916413a8f47c6a1ee6109  syft.tar.gz" | sha256sum -c -
+          tar -xzf syft.tar.gz syft
+          ./syft "$IMAGE" -o spdx-json=sbom.spdx.json
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          image: ${{ env.IMAGE }}
-          format: spdx-json
-          artifact-name: sbom
+          name: sbom
+          path: sbom.spdx.json
