@@ -1,0 +1,9 @@
+.git
+.github
+.env
+__pycache__/
+*.pyc
+tests/
+.pytest_cache/
+README.md
+sonar-project.properties
